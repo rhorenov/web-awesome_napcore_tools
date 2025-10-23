@@ -394,3 +394,32 @@
   background: var(--vp-c-green-soft);
   color: var(--napcore-green);
 }
+
+/* Sidebar badge styling - for count badges added via JavaScript */
+.sidebar-count-badge {
+  display: inline-block;
+  margin-left: 0.25rem;
+  background: var(--vp-c-brand-1);
+  color: white;
+  padding: 0.02rem 0.3rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.3;
+  vertical-align: middle;
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+/* Dark mode - keep the brand color */
+.dark .sidebar-count-badge {
+  background: var(--vp-c-brand-1);
+  color: white;
+}
+
+/* Hover effect when sidebar item is hovered */
+.VPSidebarItem:hover .sidebar-count-badge {
+  background: var(--vp-c-brand-2);
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}

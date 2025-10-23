@@ -1,5 +1,5 @@
 // .vitepress/theme/index.ts
-import { h } from 'vue'
+import { h, defineComponent } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import './custom.css'
@@ -8,14 +8,21 @@ import ToolStats from './components/ToolStats.vue'
 import ToolCard from './components/ToolCard.vue'
 import CategoryTools from './components/CategoryTools.vue'
 import CategoryGrid from './components/CategoryGrid.vue'
+import { useSidebarBadges } from './composables/useSidebarBadges'
+
+// Custom layout component that enhances sidebar with badges
+const CustomLayout = defineComponent({
+  setup() {
+    useSidebarBadges()
+  },
+  render() {
+    return h(DefaultTheme.Layout)
+  }
+})
 
 export default {
   extends: DefaultTheme,
-  Layout: () => {
-    return h(DefaultTheme.Layout, null, {
-      // Additional custom layout slots can go here
-    })
-  },
+  Layout: CustomLayout,
   enhanceApp({ app, router, siteData }) {
     // Register global components
     app.component('StatsBar', StatsBar)
