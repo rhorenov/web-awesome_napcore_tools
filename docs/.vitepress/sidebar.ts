@@ -31,18 +31,33 @@ function getCategoryCounts(): Record<string, number> {
 }
 
 /**
- * Generates category sidebar items with tool count badges.
- * Creates sidebar navigation items for each category, displaying title and count.
+ * Generates category sidebar items with tool count badges and tool subitems.
+ * Creates sidebar navigation items for each category, displaying title, count,
+ * and expandable list of tools in that category.
  *
- * @returns Array of sidebar items with category titles, links, and count badges
+ * @returns Array of sidebar items with category titles, links, count badges, and tool subitems
  */
 function getCategoryItemsWithCounts() {
   const counts = getCategoryCounts();
+  const tools = toolsDataLoader.load();
 
-  return CATEGORIES.map((cat) => ({
-    text: `${cat.title} <span class="sidebar-badge">${counts[cat.slug]}</span>`,
-    link: `/categories/${cat.slug}`,
-  }));
+  return CATEGORIES.map((cat) => {
+    // Get all tools in this category
+    const categoryTools = tools
+      .filter((tool) => tool.categories.includes(cat.slug))
+      .sort((a, b) => a.title.localeCompare(b.title))
+      .map((tool) => ({
+        text: tool.title,
+        link: `/tools/${tool.slug}`,
+      }));
+
+    return {
+      text: `${cat.title} <span class="sidebar-badge">${counts[cat.slug]}</span>`,
+      link: `/categories/${cat.slug}`,
+      collapsed: true,
+      items: categoryTools,
+    };
+  });
 }
 
 /**
@@ -71,14 +86,16 @@ function getStandardCounts(): Record<string, number> {
 }
 
 /**
- * Generates standard sidebar items with tool count badges.
- * Creates sidebar navigation items for each standard, sorted alphabetically by title.
+ * Generates standard sidebar items with tool count badges and tool subitems.
+ * Creates sidebar navigation items for each standard, sorted alphabetically by title,
+ * with expandable list of tools implementing that standard.
  *
- * @returns Array of sidebar items with standard titles, links, and count badges (sorted A-Z)
+ * @returns Array of sidebar items with standard titles, links, count badges, and tool subitems (sorted A-Z)
  */
 function getStandardItemsWithCounts() {
   const counts = getStandardCounts();
   const standards = standardsDataLoader.load();
+  const tools = toolsDataLoader.load();
 
   // Convert to array with metadata for sorting by title
   const standardsWithMetadata = Object.keys(standards).map((slug) => {
@@ -93,10 +110,23 @@ function getStandardItemsWithCounts() {
   // Sort standards alphabetically by title
   standardsWithMetadata.sort((a, b) => a.title.localeCompare(b.title));
 
-  return standardsWithMetadata.map(({ slug, title, count }) => ({
-    text: `${title} <span class="sidebar-badge">${count}</span>`,
-    link: `/standards/${slug}`,
-  }));
+  return standardsWithMetadata.map(({ slug, title, count }) => {
+    // Get all tools implementing this standard
+    const standardTools = tools
+      .filter((tool) => tool.standards && tool.standards.includes(slug))
+      .sort((a, b) => a.title.localeCompare(b.title))
+      .map((tool) => ({
+        text: tool.title,
+        link: `/tools/${tool.slug}`,
+      }));
+
+    return {
+      text: `${title} <span class="sidebar-badge">${count}</span>`,
+      link: `/standards/${slug}`,
+      collapsed: true,
+      items: standardTools,
+    };
+  });
 }
 
 /**
