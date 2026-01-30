@@ -28,19 +28,19 @@ The Awesome NAPCORE Tools is a curated catalog of European mobility data tools b
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        CONTENT LAYER                            │
-│  Markdown Files (tools, blog, categories) + YAML Data          │
+│  Markdown Files (tools, blog, categories) + YAML Data           │
 └───────────────────────────┬─────────────────────────────────────┘
                             │ Build Time
                             ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                      BUILD PIPELINE                             │
-│  VitePress Build → Data Loaders → Validation → Vue Compilation │
+│  VitePress Build → Data Loaders → Validation → Vue Compilation  │
 └───────────────────────────┬─────────────────────────────────────┘
                             │
                             ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                     STATIC OUTPUT                               │
-│  HTML + CSS + JS (code-split) + RSS Feed + LLM Exports        │
+│  HTML + CSS + JS (code-split) + RSS Feed + LLM Exports          │
 └───────────────────────────┬─────────────────────────────────────┘
                             │ Deploy (GitHub Actions)
                             ▼
