@@ -8,7 +8,7 @@
       <tr v-if="frontmatter.endorsed">
         <td><strong>Provenance</strong></td>
         <td class="endorsed-cell">
-          By NAPCORE
+          <span class="endorsed-pill">By NAPCORE</span>
           <img src="/napcore-logo.png" alt="NAPCORE" class="endorsed-logo" />
         </td>
       </tr>
@@ -122,9 +122,20 @@ const getRepoText = (url: string): string => {
   justify-content: space-between;
 }
 
+.endorsed-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: rgba(0, 102, 204, 0.07);
+  color: var(--vp-c-brand-1);
+  border: 1px solid rgba(0, 102, 204, 0.15);
+}
+
 .endorsed-logo {
-  height: 2em;
+  height: 2.5em;
   width: auto;
-  vertical-align: middle;
 }
 </style>
