@@ -49,7 +49,7 @@ features:
 
 <div class="hp-section-header">
 
-<h2>Official NAPCORE Tools</h2>
+<h2>Official <img src="/napcre-napcore.png" alt="NAPCORE" class="hp-heading-logo"> Tools</h2>
 
 Tools developed directly by the NAPCORE team
 

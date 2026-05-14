@@ -372,6 +372,13 @@ a.title > span {
   margin-bottom: 0;
 }
 
+.hp-heading-logo {
+  height: 0.75em;
+  width: auto;
+  vertical-align: middle;
+  display: inline;
+}
+
 .hp-section-header p {
   color: var(--vp-c-text-2);
   font-size: 1.05rem;
