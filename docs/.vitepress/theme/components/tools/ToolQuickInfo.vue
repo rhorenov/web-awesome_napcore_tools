@@ -120,11 +120,14 @@ const getRepoText = (url: string): string => {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .endorsed-pill {
   display: inline-flex;
   align-items: center;
+  min-width: 0;
   padding: 0.2rem 0.6rem;
   border-radius: 12px;
   font-size: 0.85rem;
@@ -137,5 +140,6 @@ const getRepoText = (url: string): string => {
 .endorsed-logo {
   height: 2.5em;
   width: auto;
+  flex-shrink: 0;
 }
 </style>
