@@ -8,8 +8,8 @@
       <tr v-if="frontmatter.endorsed">
         <td><strong>Provenance</strong></td>
         <td class="endorsed-cell">
-          <img src="/napcore-logo.png" alt="NAPCORE" class="endorsed-logo" />
           By NAPCORE
+          <img src="/napcore-logo.png" alt="NAPCORE" class="endorsed-logo" />
         </td>
       </tr>
       <tr v-if="frontmatter.license">
@@ -119,7 +119,7 @@ const getRepoText = (url: string): string => {
 .endorsed-cell {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: space-between;
 }
 
 .endorsed-logo {
