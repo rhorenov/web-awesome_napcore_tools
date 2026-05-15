@@ -1,5 +1,5 @@
 ---
-title: Welcome to the Awesome NAPCORE Tools Blog
+title: Welcome to the Awesome NAPCORE Tools Glog Blog
 description: Introducing the new Awesome NAPCORE Tools blog for updates on European mobility data tools and standards.
 date: 2026-05-13
 author: NAPCORE Team
