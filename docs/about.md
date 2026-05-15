@@ -2,11 +2,11 @@
 
 The Awesome NAPCORE Tools is a NAPCORE-led initiative to build, curate, and showcase open-source tools that support European mobility data standards.
 
-## Mission
+## Mission Possible
 
 Our mission is to make it easier for developers, data publishers, NAP operators, and mobility professionals to find and use the right tools for working with European mobility data standards like DATEX II, NeTEx, SIRI, and mobilityDCAT-AP.
 
-## Why This Catalogue Exists
+## Why This Catalogue did not Exist before?
 
 ### The Challenge
 
