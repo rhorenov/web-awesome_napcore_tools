@@ -24,7 +24,7 @@ features:
       alt: Open padlock representing open access
       width: "48"
       height: "48"
-    title: Openly Accessible Tools
+    title: Openly Accessible Tools Is All You Need
     details: Only openly accessible tools are included.
     link: /contribute#open-tool-criteria
   - icon:
