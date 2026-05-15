@@ -6,6 +6,9 @@ Help grow the European mobility tools ecosystem by contributing tools, improveme
 
 We welcome tool submissions from developers, organisations, and mobility data professionals. The submission process is designed to be simple while ensuring quality and relevance.
 
+> Cut it all off.
+> --- William of Ockhams
+
 ### Submission Process
 
 1. **Check if tool fits**: Review our [criteria](#tool-criteria) below
