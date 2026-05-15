@@ -2,7 +2,7 @@
 title: Welcome to the Awesome NAPCORE Tools Blog
 description: Introducing the new Awesome NAPCORE Tools blog for updates on European mobility data tools and standards.
 date: 2026-05-13
-author: NAPCORE Team inc. Tina
+author: NAPCORE Team inc. Tina Bollmann-Dodd
 tags:
   - announcement
   - napcore
