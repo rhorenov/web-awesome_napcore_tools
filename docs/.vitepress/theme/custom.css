@@ -468,37 +468,57 @@ a.title > span {
 }
 
 /* ============================================
-   Option A — ? hint injected after Ctrl K badge
+   NavShortcutsButton — injected after .VPNavBarSearch via JS
    ============================================ */
 
-.VPNavBarSearch {
+.vp-shortcuts-btn {
   display: flex;
   align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s;
 }
 
-.VPNavBarSearch::after {
-  content: '?';
-  display: inline-flex;
+.vp-shortcuts-btn:hover {
+  color: var(--vp-c-text-1);
+}
+
+.vp-shortcuts-btn-label {
+  font-size: 13px;
+}
+
+.vp-shortcuts-btn-keys {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin-left: 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--vp-c-divider) 20%, transparent);
+  gap: 4px;
+  padding: 4px 6px;
+  border: 1px solid var(--vp-c-divider);
   border-radius: 4px;
-  background: var(--vp-code-bg);
-  color: var(--vp-c-text-3);
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  pointer-events: none;
+  font-size: 12px;
+}
+
+.vp-shortcuts-btn-key {
+  font-family: inherit;
+  font-weight: 500;
 }
 
 @media (max-width: 960px) {
-  .VPNavBarSearch::after {
+  .vp-shortcuts-btn-label {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .vp-shortcuts-btn {
     display: none;
   }
 }

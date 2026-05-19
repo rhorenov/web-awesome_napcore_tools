@@ -5,16 +5,21 @@ All four are currently **active simultaneously** for comparison. Once a decision
 
 ---
 
-## Option A — CSS pseudo-element next to Ctrl K
+## Option A — Real button injected next to the Search box
 
-**What it looks like:** A muted `? shortcuts` badge injected directly after the VitePress search button, sitting inline with "Search / Ctrl K" in the navbar.
+**What it looks like:** A `shortcuts [?]` button styled identically to the VitePress search button (`Search [Ctrl K]`), inserted directly after it inside the navbar. Shows label + key badge on wide screens, key badge only on medium screens, hidden on mobile.
 
-**How it works:** Pure CSS `::after` on `.VPNavBarSearch` in `custom.css`. No component, no JavaScript. Non-interactive (no click / link).
+**How it works:** `NavShortcutsButton.vue` is a renderless Vue component mounted via the `layout-top` slot. On mount it uses `document.querySelector('.VPNavBarSearchButton')` + `insertAdjacentElement('afterend', ...)` to inject a real `<a>` element into the DOM — no CSS tricks, no slot ordering hacks. Styles live in `custom.css` using public VitePress CSS variables. Links to `/about#keyboard-shortcuts`.
 
-**Hidden below:** 960 px.
+**Hidden below:** 768 px (label hidden below 960 px).
 
 **To remove:**
-Delete the `Option A` block from `docs/.vitepress/theme/custom.css` (the section between the `Option A` comments at the bottom of the file).
+
+1. Delete `docs/.vitepress/theme/components/NavShortcutsButton.vue`
+2. In `docs/.vitepress/theme/index.ts`:
+   - Remove the import: `import NavShortcutsButton from './components/NavShortcutsButton.vue';`
+   - Change `'layout-top': () => [h(KeyboardNav), h(NavShortcutsButton)]` back to `'layout-top': () => h(KeyboardNav)`
+3. Delete the `.vp-shortcuts-btn` block from `docs/.vitepress/theme/custom.css`.
 
 ---
 
@@ -61,10 +66,11 @@ Delete the line `{ text: '?', link: '/about#keyboard-shortcuts' },` from the `na
 
 ## Files changed in this branch
 
-| File                                                       | Change                                              |
-| ---------------------------------------------------------- | --------------------------------------------------- |
-| `docs/.vitepress/theme/custom.css`                         | Option A — `::after` CSS block added at end of file |
-| `docs/.vitepress/theme/components/NavShortcutsHint.vue`    | Option B — new component                            |
-| `docs/.vitepress/theme/components/ShortcutsHelpButton.vue` | Option C — new component                            |
-| `docs/.vitepress/theme/index.ts`                           | Options B & C — imports + layout slots added        |
-| `docs/.vitepress/config.ts`                                | Option D — `?` nav item added                       |
+| File                                                       | Change                                                     |
+| ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `docs/.vitepress/theme/components/NavShortcutsButton.vue`  | Option A — new renderless component (JS DOM injection)     |
+| `docs/.vitepress/theme/custom.css`                         | Option A — `.vp-shortcuts-btn` styles added at end of file |
+| `docs/.vitepress/theme/components/NavShortcutsHint.vue`    | Option B — new component                                   |
+| `docs/.vitepress/theme/components/ShortcutsHelpButton.vue` | Option C — new component                                   |
+| `docs/.vitepress/theme/index.ts`                           | Options A, B & C — imports + layout slots added            |
+| `docs/.vitepress/config.ts`                                | Option D — `?` nav item added                              |

@@ -27,6 +27,7 @@ import BlogTagFilter from './components/blog/BlogTagFilter.vue';
 import BlogPreviewBanner from './components/blog/BlogPreviewBanner.vue';
 import KeyboardNav from './components/KeyboardNav.vue';
 import NavShortcutsHint from './components/NavShortcutsHint.vue';
+import NavShortcutsButton from './components/NavShortcutsButton.vue';
 import ShortcutsHelpButton from './components/ShortcutsHelpButton.vue';
 import { initializeDetailsNavigation } from '@/core/utils';
 
@@ -34,8 +35,7 @@ export default {
   extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
-      'layout-top': () => h(KeyboardNav),
-      'nav-bar-content-after': () => h(NavShortcutsHint),
+      'layout-top': () => [h(KeyboardNav), h(NavShortcutsButton)],
       'layout-bottom': () => h(ShortcutsHelpButton),
     });
   },
