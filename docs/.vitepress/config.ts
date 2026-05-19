@@ -83,6 +83,7 @@ export default defineConfig({
       { text: 'Contribute', link: '/contribute' },
       { text: 'Blog', link: '/blog' },
       { text: 'About', link: '/about' },
+      { text: '?', link: '/about#keyboard-shortcuts' },
     ],
 
     sidebar: {
