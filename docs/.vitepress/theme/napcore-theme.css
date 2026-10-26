@@ -195,18 +195,48 @@
   isolation: isolate;
 }
 
-/* Concentric rings across the band, centred on the wheel at every width */
+/* Hero logo sizes. The logo's dot ring sits left of the image centre by
+   37.5/240 of the image width; the background rings are shifted by that
+   much so they stay concentric with it. Widths put the dot ring at
+   78/104/130px radius, i.e. on the 3rd, 4th and 5th background ring. */
+.VPHome .VPHero {
+  --napcore-hero-logo-width: 262px;
+  --napcore-hero-ring-offset: 41px;
+}
+
+@media (min-width: 640px) {
+  .VPHome .VPHero {
+    --napcore-hero-logo-width: 349px;
+    --napcore-hero-ring-offset: 54.5px;
+  }
+}
+
+@media (min-width: 1152px) {
+  .VPHome .VPHero {
+    --napcore-hero-logo-width: 436px;
+    --napcore-hero-ring-offset: 68px;
+  }
+}
+
+/* Concentric rings across the band, centred on the logo's dot ring */
 .VPHome .VPHero .image-container::before {
   content: '';
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: calc(50% - var(--napcore-hero-ring-offset));
   z-index: -1;
   width: 2400px;
   height: 2400px;
   transform: translate(-50%, -50%);
   background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 26px);
   pointer-events: none;
+}
+
+.VPHome .VPHero .image-src {
+  width: var(--napcore-hero-logo-width);
+  height: auto;
+  max-width: none;
+  max-height: none;
 }
 
 .VPHero .name {
